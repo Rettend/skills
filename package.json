@@ -1,0 +1,9 @@
+{
+  "name": "skills",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "bun scripts/check.ts",
+    "review": "bun scripts/check.ts --review"
+  }
+}
