@@ -68,6 +68,8 @@ Keep a longer explanation when it helps: `This link expires in 15 minutes. You c
 
 ## Documentation
 
+Describe the contents instead of praising the document. Use `API examples and configuration options`, not `A carefully structured collection of focused technical resources`.
+
 Explain the behavior directly: `The app saves drafts automatically. You can close this page and continue later.` Include details the reader needs to use the feature.
 
 For setup, put the action first: `Run Cloudflare's CLI under Node 24.11 or newer. Use Bun to install packages and run project scripts.` A reader can act on this without learning how the recommendation was discovered.
