@@ -1,6 +1,6 @@
 ---
-reviewed: 2026-10-05
-review_after: 2026-11-05
+reviewed: 2026-11-18
+review_after: 2026-12-02
 ---
 
 # Authentication
@@ -9,13 +9,14 @@ Use Gau for application sign-in, sessions, and supported local account connectio
 
 ## Solid 2
 
-Gau 1.7.0 has separate Solid 1 and Solid 2 imports. Its Solid 2 dependencies support RC11 and later compatible releases, including RC13.
+Gau 1.7.2 has separate Solid 1 and Solid 2 imports. Its peer ranges accept Solid 2 from RC11 through the stable 2.0 releases and Router 2.0. These ranges have not been tested against stable Solid 2 here; run the checks at the end of this page after upgrading.
 
 1. Set up the database adapter, user and account tables, and verification storage. Share verification storage across server instances so callbacks can complete on any instance.
 2. In start mode, use `SolidAuth`, `authMiddleware`, and session refresh from `@rttnd/gau/solid2`. Use `AuthProvider` and `useAuth` from `@rttnd/gau/client/solid2` in the client.
 3. Enable API method discovery and run Gau middleware before file-system API dispatch. Add `GauSolid2Locals` to `@solidjs/web` request locals.
 4. Send Gau's client session to the browser and keep account tokens on the server. Check permissions in protected handlers and server functions.
-5. For a separate frontend origin, set the auth API `baseUrl`. Cross-origin server functions also need the client endpoint, `serverFunctionsMiddleware`, allowed CORS origins, and session refresh.
+5. For a separate frontend origin, set the auth API `baseUrl`. Cross-origin server functions also need `configureServerFunctions()` on the client, `serverFunctionsMiddleware()` on the backend, allowed CORS origins, and session refresh (Gau 1.7.1+).
+6. Since 1.7.1 the client exposes session errors; show them instead of treating a failed refresh as signed out. Since 1.7.2, recovering an expired session no longer overwrites a newer login.
 
 For other frameworks, follow [Gau's integration guides](https://gau.rettend.me/integrations/).
 
@@ -41,11 +42,12 @@ The fetch function supports model-catalog GET requests and Responses POST reques
 
 Usage limits depend on the account, plan, and app. Handle limit errors without losing the conversation and offer a link to [ChatGPT Usage settings](https://chatgpt.com/settings/usage) when useful.
 
-Test sign-in, refresh, account switching, and interrupted streams for the flow in use. Read [AI](ai.md) for the agent runtime and model catalog.
+Test sign-in, refresh, account switching, and interrupted streams for the flow in use. For web sessions, also test an expired session followed by a new sign-in in another tab. Read [AI](ai.md) for the agent runtime and model catalog.
 
 ## Sources
 
-- [Gau 1.7 package metadata](https://registry.npmjs.org/%40rttnd%2Fgau/1.7.0)
+- [Gau 1.7.2 package metadata](https://registry.npmjs.org/%40rttnd%2Fgau/1.7.2)
+- [Gau 1.7.1 release](https://github.com/Rettend/gau/releases/tag/v1.7.1) and [1.7.2 release](https://github.com/Rettend/gau/releases/tag/v1.7.2)
 - [Gau Solid integration](https://gau.rettend.me/integrations/solidstart/)
 - [Gau ChatGPT setup](https://gau.rettend.me/providers/chatgpt/)
 - [OpenAI local-app availability](https://developers.openai.com/siwc/token-sharing-open-source)

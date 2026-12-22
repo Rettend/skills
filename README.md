@@ -2,7 +2,8 @@
 
 Skills for OpenCode V2.
 
-- **[UI and writing](skills/ui/SKILL.md)** — Maximally useful UI without decoration. Simple, natural writing.
+- **[UI and writing](skills/ui/SKILL.md)** — The habits that make screens and text look generated, with a fix for each.
+- **[Building with language models](skills/llm/SKILL.md)** — Outdated limits and habits that make AI features worse, with what OpenCode does instead.
 - **[Project](skills/project/SKILL.md)** — Preferred stack, versions, docs, and skills.
 
 ## Use in OpenCode
@@ -36,4 +37,4 @@ bun run review  # List review dates
 
 Requires Bun. When updating version notes, check upstream sources and remove workarounds that are no longer needed.
 
-Inspired by [dmmulroy/cloudflare-skill](https://github.com/dmmulroy/cloudflare-skill).
+Inspired by [dmmulroy/cloudflare-skill](https://github.com/dmmulroy/cloudflare-skill), [wavey-ai/llm-style-guide](https://github.com/wavey-ai/llm-style-guide), and [LLM UI smells](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb).
