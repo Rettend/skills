@@ -1,6 +1,6 @@
 ---
-reviewed: 2026-10-05
-review_after: 2026-11-05
+reviewed: 2026-11-18
+review_after: 2026-12-02
 ---
 
 # Marko 6
@@ -9,15 +9,15 @@ Use Marko Run for file-based pages, layouts, request handlers, and streaming ser
 
 ## Versions
 
-- `marko`: `6.4.1`, requiring Node 22 or newer.
-- `@marko/run`: `0.11.13`, with `@marko/vite` `6.1.13` and Vite 8 support.
-- `@marko/run-adapter-static`: `2.0.10`.
-- `@marko/type-check`: `3.2.1`, using TypeScript `^6.0.3`.
-- `prettier-plugin-marko`: `4.1.3`, with Prettier 3.
+- `marko`: `6.5.0`, requiring Node 22.12 or newer. 6.4.16 is the last 6.4 patch; both include streaming, hydration, and resume fixes since 6.4.1.
+- `@marko/run`: `0.11.17` (accepts Marko 5–6), with `@marko/vite` `6.1.14` and Vite 8 support.
+- `@marko/run-adapter-static`: `2.0.11`.
+- `@marko/type-check`: `3.2.4`, using TypeScript `^6.0.3`.
+- `prettier-plugin-marko`: `4.1.5`, with Prettier 3.
 
-Use Bun for packages and scripts, and Node 24.11 or newer with Vite+ 1.0. Follow [Toolchain](toolchain.md) for the Vite alias and scoped override so Marko Run and the application resolve the same Vite implementation.
+These versions and their peer ranges were read from the registry on 2026-11-18; they have not been built together here. Use Bun for packages and scripts, and Node 24.11 or newer with Vite+ (24.22 or newer when the project also uses cf). Follow [Toolchain](toolchain.md) for the Vite alias and scoped override so Marko Run and the application resolve the same Vite implementation.
 
-Marko 6.4.1 is on the stable `latest` tag. At review, `next` still pointed to 6.1.8; select the stable release when setting up a new app.
+Use the `latest` tag; `next` still points to an old 6.1 prerelease. Marko 6.5 adds `Marko.TemplateOf` for typing generic templates. It also treats templates whose only Tags API sign is the deprecated `<attrs>` or `<effect>` tag as Class API; mark those with `<!-- use tags -->` or move them into a `tags/` directory.
 
 ## Configuration and routes
 
@@ -69,7 +69,7 @@ When upgrading the template checker, verify that it catches errors in both `.mar
 
 The static adapter writes assets to `dist/public`. It renders known routes and crawls their links. Supply `staticAdapter({ urls: [...] })` for dynamic pages the crawler cannot discover.
 
-Match the generated files to Cloudflare's HTML handling. Adapter 2.0.10 can emit a `page.html` meta-refresh redirect beside `page/index.html` when trailing-slash redirects are enabled. If Cloudflare handles that redirect, remove only the generated redirect stub. Place the generated error page at root `404.html` when using Cloudflare's `404-page` handling.
+Match the generated files to Cloudflare's HTML handling. Adapter 2.0.10 and later can emit a `page.html` meta-refresh redirect beside `page/index.html` when trailing-slash redirects are enabled. If Cloudflare handles that redirect, remove only the generated redirect stub. Place the generated error page at root `404.html` when using Cloudflare's `404-page` handling.
 
 Build Marko first, then package its assets with the Cloudflare builder. `cf build` does not run extra steps from the app's package scripts. Keep asset packaging separate if cf's Vite detection would bypass Marko Run's two-part build; see [Cloudflare](cloudflare.md).
 
@@ -83,7 +83,8 @@ Test a normal route, its trailing-slash variants, an unknown route, stylesheet l
 - [Adapters](https://markojs.com/docs/marko-run/adapters.md)
 - [Route types](https://markojs.com/docs/marko-run/typescript.md)
 - [Core tags](https://markojs.com/docs/reference/core-tag.md)
-- [Marko 6.4.1 metadata](https://registry.npmjs.org/marko/6.4.1)
+- [Marko 6.5.0 release](https://github.com/marko-js/marko/releases/tag/%40marko/runtime-tags%406.5.0)
+- [Marko 6.4.16 release](https://github.com/marko-js/marko/releases/tag/%40marko/runtime-tags%406.4.16)
 - [Template checker](https://github.com/marko-js/language-server/tree/main/packages/type-check)
 - [Marko formatter](https://github.com/marko-js/prettier)
 - [UnoCSS extraction](https://unocss.dev/guide/extracting)
