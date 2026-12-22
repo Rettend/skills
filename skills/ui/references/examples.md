@@ -22,6 +22,14 @@ Give the control an accessible name such as `Model: GPT-6 Astra`. Put model sear
 
 `High ▾` can work beside a model in a familiar reasoning toolbar. In a general settings form, `High` could mean quality, volume, or priority. A visible `Reasoning` label makes the meaning clear.
 
+## Visible settings and optional help
+
+Show settings and their current values when the page opens. Group related controls with headings and spacing instead of putting each group in a closed accordion or an `Advanced` details section. A selection menu can still contain its options; its label and current value stay visible.
+
+Keep a consequence such as `Anyone with this link can view the file.` beside the sharing control, not inside a tooltip. An optional explanation such as `Includes comments and attachments.` can go in a short tooltip beside `Export` when it helps.
+
+Use an accessible tooltip component, not a native `title` attribute. It should open on hover and keyboard focus, stay open when the pointer moves onto it, and close with Escape. Use a smooth, restrained transition and respect reduced motion. Give icon-only controls an accessible name even when they have a tooltip.
+
 ## A projects page
 
 Overbuilt:
@@ -80,7 +88,9 @@ For setup, put the action first: `Run Cloudflare's CLI under Node 24.11 or newer
 - A label that repeats an unambiguous selected value.
 - An icon added solely because text looked plain.
 - A card around a single control with no grouping purpose.
+- A collapsed section that hides ordinary content or settings.
 - A tooltip that explains implementation details instead of the action.
+- Essential information available only through a tooltip.
 - An empty state with more marketing than the populated screen has content.
 - Essential instructions removed merely to reduce word count.
 
